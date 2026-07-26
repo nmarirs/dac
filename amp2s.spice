@@ -1,0 +1,41 @@
+** sch_path: /home/nmarirs/schems/r2r_dac_1/amp2s.sch
+**.subckt amp2s out in2 in1
+*.opin out
+*.ipin in1
+*.ipin in2
+XM1 net1 in1 net5 VDD sky130_fd_pr__pfet_01v8 L=0.5 W=15 nf=1 ad=4.35 as=4.35 pd=30.58 ps=30.58 nrd=0.0193333333333333
++ nrs=0.0193333333333333 sa=0 sb=0 sd=0 mult=1
+XM2 net2 in2 net5 VDD sky130_fd_pr__pfet_01v8 L=0.5 W=15 nf=1 ad=4.35 as=4.35 pd=30.58 ps=30.58 nrd=0.0193333333333333
++ nrs=0.0193333333333333 sa=0 sb=0 sd=0 mult=1
+XM6 out net6 VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=15 nf=1 ad=4.35 as=4.35 pd=30.58 ps=30.58 nrd=0.0193333333333333
++ nrs=0.0193333333333333 sa=0 sb=0 sd=0 mult=1
+XC1 out net2 sky130_fd_pr__cap_mim_m3_1 W=10 L=10 MF=1
+XM7 net5 net6 VDD VDD sky130_fd_pr__pfet_01v8 L=0.5 W=5 nf=1 ad=1.45 as=1.45 pd=10.58 ps=10.58 nrd=0.058 nrs=0.058 sa=0 sb=0 sd=0
++ mult=1
+XM8 net6 net6 VDD VDD sky130_fd_pr__pfet_01v8 L=1 W=1 nf=1 ad=0.29 as=0.29 pd=2.58 ps=2.58 nrd=0.29 nrs=0.29 sa=0 sb=0 sd=0 mult=1
+XR1 net7 net6 0 sky130_fd_pr__res_high_po W=1 L=1 mult=1
+V3 VDD 0 1.8
+XM4 net2 net1 net4 GND sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0 sb=0 sd=0
++ mult=1
+XM5 out net2 0 GND sky130_fd_pr__nfet_01v8 L=1 W=30 nf=1 ad=8.7 as=8.7 pd=60.58 ps=60.58 nrd=0.00966666666666667
++ nrs=0.00966666666666667 sa=0 sb=0 sd=0 mult=1
+XM3 net1 net1 net3 GND sky130_fd_pr__nfet_01v8 L=1 W=10 nf=1 ad=2.9 as=2.9 pd=20.58 ps=20.58 nrd=0.029 nrs=0.029 sa=0 sb=0 sd=0
++ mult=1
+vsense1 net7 0 0
+vsense2 0 net3 0
+vsense3 0 net4 0
+**** begin user architecture code
+
+* start from next line
+vin1 in1 0 ac 1m 0 dc 1V
+vin2 in2 0 ac 1m 180 dc 1V
+
+
+.ac dec 10 10 1e6
+.save all
+
+.lib /usr/local/share/pdk/sky130B/libs.tech/combined/sky130.lib.spice tt
+**** end user architecture code
+**.ends
+.GLOBAL VDD
+.end
